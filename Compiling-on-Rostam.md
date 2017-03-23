@@ -1,0 +1,25 @@
+1) Set the bazel working directory (bazel does not support NFS)
+```
+export TEST_TMPDIR=/your/directory/here
+```
+
+2) Load the bazel module
+```
+module load bazel/0.4.5
+```
+3) If not using the system g++, edit the protobuf.bzl file in $TEST_TMPDIR/<SOME_HASH_HERE>/external/protobuf/protobuf.bzl, find the ctx.action and add env=ctx.configuration.default_shell_env at the end ( [https://gist.github.com/taylorpaul/3e4e405ffad1be8355bf742fa24b41f0](see here) ), i.e.:
+
+```
+  if args:
+    ctx.action(
+        inputs=inputs,
+        outputs=ctx.outputs.outs,
+        arguments=args + import_flags + [s.path for s in srcs],
+        executable=ctx.executable.protoc,
+        mnemonic="ProtoCompile",
+        env=ctx.configuration.default_shell_env,
+    )
+```
+
+4) Configure tensorflow
+5) Build
