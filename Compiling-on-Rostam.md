@@ -25,4 +25,7 @@ module load bazel/0.4.5
     )
 ```
 
-5) Build
+5) Build, e.g.
+```
+bazel build -c opt --copt=-mavx --copt=-mavx2 --copt=-mfma --copt=-mfpmath=both --copt=-msse4.2 --config=hpx //tensorflow/tools/pip_package:build_pip_package
+```
