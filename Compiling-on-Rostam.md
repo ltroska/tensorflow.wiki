@@ -9,7 +9,9 @@ export TEST_TMPDIR=/your/directory/here
 ```
 module load bazel/0.4.5
 ```
-3) If not using the system g++, edit the protobuf.bzl file in $TEST_TMPDIR/<SOME_HASH_HERE>/external/protobuf/protobuf.bzl, find the ctx.action and add env=ctx.configuration.default_shell_env at the end ([see here](https://gist.github.com/taylorpaul/3e4e405ffad1be8355bf742fa24b41f0)), i.e.:
+3) Configure tensorflow, but **do not build**!
+
+4) If not using the system g++, edit the protobuf.bzl file in $TEST_TMPDIR/<SOME_HASH_HERE>/external/protobuf/protobuf.bzl, find the ctx.action and add env=ctx.configuration.default_shell_env at the end ([see here](https://gist.github.com/taylorpaul/3e4e405ffad1be8355bf742fa24b41f0)), i.e.:
 
 ```
   if args:
@@ -23,5 +25,4 @@ module load bazel/0.4.5
     )
 ```
 
-4) Configure tensorflow
 5) Build
